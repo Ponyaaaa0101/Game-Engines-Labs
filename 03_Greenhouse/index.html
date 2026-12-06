@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сигналы теплицы</title><link rel="stylesheet" href="style.css">
+
+</head><body><main>
+<header><h1>Сигналы теплицы</h1><nav><button id="start">Начать</button></nav></header>
+<dl><div><dt>Время</dt><dd id="time">02:15</dd></div><div><dt>Волна</dt><dd id="wave">1/3</dd></div>
+<div><dt>Очки</dt><dd id="score">0</dd></div><div><dt>Серия</dt><dd id="streak">0</dd></div></dl>
+<section id="arena" aria-label="Грядка 3 × 3"><video id="feed" hidden muted playsinline></video>
+<div id="aim" hidden></div><div id="status" role="status">Ловите зелёные ростки и пропускайте янтарные колючки.</div></section>
+<footer><span class="sprout">▲ Росток</span><span class="thorn">◆ Колючка</span>
+<p id="help">ЛКМ или касание. Цифры 1–9 выбирают участок слева направо сверху вниз.</p></footer>
+</main><script type="module" src="main.js"></script></body></html>
