@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font-family: system-ui,sans-serif; background: #101b19; color:#eaf4eb; }
+* { box-sizing:border-box; } body { margin:0; } [hidden] { display:none !important; }
+main { width:min(940px,calc(100% - 32px)); margin:auto; padding:24px 0; }
+header,nav,footer { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+header { justify-content:space-between; }
+h1 { margin:0; font-size:clamp(24px, 5vw, 40px); letter-spacing:-.035em; }
+button,a { font:inherit; border:1px solid #639981; border-radius:9px; background:#214035; color:#e8fff3; padding:9px 13px; text-decoration:none; cursor:pointer; }
+button:hover,a:hover { background:#315a4a; } button:focus-visible,a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+button:disabled { opacity:.5; cursor:default; } #start { background:#a4e7b6; color:#10251c; font-weight:700; }
+dl { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:15px 0 10px; }
+dl div { padding:8px 13px; border:1px solid #36554c; border-radius:8px; background:#152622; }
+dt { color:#b0d1c5; font-size:13px; } dd { margin:1px 0 0; font-size:23px; font-weight:750; font-variant-numeric:tabular-nums; }
+#arena { position:relative; aspect-ratio:16/9; overflow:hidden; border:1px solid #47745f; border-radius:14px; background:#142a25; }
+#arena canvas,#arena video { position:absolute; inset:0; width:100%; height:100%; }
+#arena canvas { touch-action:manipulation; }
+#status { position:absolute; z-index:2; left:50%; bottom:10px; transform:translateX(-50%); background:#0c211eef; padding:8px 12px; border-radius:8px; width:max-content; max-width:90%; text-align:center; pointer-events:none; }
+#aim { position:absolute; z-index:2; top:50%; left:50%; translate:-50% -50%; width:27px; height:27px; border:2px solid white; box-shadow:0 0 0 1px #092319; border-radius:50%; pointer-events:none; }
+#aim.found { border-color:#a9ffab; background:#3cff6022; }
+footer { color:#c4d9d1; font-size:14px; margin-top:12px; } footer p { margin:0; flex:1 1 235px; }
+.sprout { color:#a5f2a9; } .thorn { color:#ffc474; }
+@media(max-width:520px) { dl div{ padding:6px; } #status { font-size:12px; } }
