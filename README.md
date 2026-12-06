@@ -178,6 +178,7 @@
 - [Описание структуры и исходного кода](./Documentation)
 - [Видеодемонстрации](./Videos)
 - [Скачать видеозаписи в разделе Releases](https://github.com/Ponyaaaa0101/Game-Engines-Labs/releases/tag/v1.0.0)
+- [Архитектурные схемы, принципы и паттерны проектирования](./Documentation/README.md)
 
 ## Используемые технологии
 
