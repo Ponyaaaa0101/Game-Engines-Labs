@@ -1,0 +1,7 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Education",
+  "Description": "Signal Maze, a grid navigation game in Unreal Engine.",
+  "Modules": [{"Name": "SignalMaze", "Type": "Runtime", "LoadingPhase": "Default"}]
+}
