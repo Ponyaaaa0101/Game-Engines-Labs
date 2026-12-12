@@ -1,0 +1,10 @@
+**/.godot/
+02_SignalMaze/Binaries/
+02_SignalMaze/DerivedDataCache/
+02_SignalMaze/Intermediate/
+02_SignalMaze/Saved/
+02_SignalMaze/.vs/
+~$*.docx
+__pycache__/
+*.obj
+*.exe

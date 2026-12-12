@@ -1,30 +1,24 @@
 import {DURATION,GreenhouseGame} from './model.js';
 import {GreenhouseView} from './view.js';
 
-
 const el = id => document.getElementById(id);
 const arena = el('arena');
 const status = el('status');
 const start = el('start');
-const aim = el('aim');
-const camera = el('camera');
-const shutter = el('shutter');
 const game = new GreenhouseGame();
 const initial = 'Ловите зелёные ростки и пропускайте янтарные колючки.';
 let view;
-let tracking;
-let cameraMode = false;
-let found = false;
 let feedback = initial;
 let feedbackUntil = 0;
 let last = performance.now();
 
 try {
-  view = new GreenhouseView(arena);
+  view = await GreenhouseView.create(arena);
+  start.disabled = false;
+  status.textContent = initial;
 } catch (error) {
-  status.textContent = 'Для игры нужен WebGL 2. Проверьте аппаратное ускорение в браузере или откройте страницу в Edge.';
+  status.textContent = 'Не удалось открыть сцену. Запустите Start.bat, проверьте папку models и поддержку WebGL 2.';
   start.disabled = true;
-  if (camera) camera.disabled = true;
   throw error;
 }
 
@@ -42,14 +36,7 @@ function label(id,value) {
 function render(now) {
   const delta = Math.min((now-last)/1000,0.1);
   last = now;
-  if (cameraMode) {
-    const pose = tracking.update(now);
-    found = Boolean(pose);
-    view.setPose(pose);
-    shutter.disabled = !found;
-    aim.classList.toggle('found',found);
-  }
-  if (!cameraMode || found) game.update(delta);
+  game.update(delta);
   view.show(game.active,game.elapsed);
   view.draw();
   label('time',clock());
@@ -59,8 +46,6 @@ function render(now) {
   if (game.state === 'ended') {
     start.textContent = 'Ещё раз';
     label('status','Время вышло. Очки: '+game.score+' · Ростки: '+game.hits);
-  } else if (cameraMode && !found) {
-    label('status','Наведите камеру на маркер №23. Игра на паузе.');
   } else if (game.state === 'ready' || now < feedbackUntil) {
     label('status',feedback);
   } else {
@@ -71,7 +56,6 @@ function render(now) {
 }
 
 function select(cell) {
-  if (cameraMode && !found) return;
   const result = game.select(cell);
   if (!result) return;
   const texts = {hit:'Росток пойман!',decoy:'Колючка. Штраф 5 очков.',miss:'Промах. Серия сброшена.'};
@@ -88,7 +72,7 @@ start.addEventListener('click',()=>{
 });
 
 view.renderer.domElement.addEventListener('pointerdown',event=>{
-  if (cameraMode || event.button !== 0) return;
+  if (event.button !== 0) return;
   const b = view.renderer.domElement.getBoundingClientRect();
   const x = 2*(event.clientX-b.left)/b.width-1;
   const y = 1-2*(event.clientY-b.top)/b.height;
@@ -97,10 +81,7 @@ view.renderer.domElement.addEventListener('pointerdown',event=>{
 
 window.addEventListener('keydown',event=>{
   if (event.repeat || event.target.closest('button,a')) return;
-  if (cameraMode && event.code === 'Space') {
-    event.preventDefault();
-    select(view.pick(0,0));
-  } else if (!cameraMode && /^[1-9]$/.test(event.key)) {
+  if (/^[1-9]$/.test(event.key)) {
     select(Number(event.key)-1);
   }
 });

@@ -116,19 +116,22 @@ void ASignalMazeMode::BeginPlay()
     SetSector(0);
 }
 
+FVector ASignalMazeMode::CellCenter(MazeCell Cell, float Z) const
+{
+    return FVector(
+        (Cell.X - (Maze.Width - 1) * 0.5) * 100.0,
+        (Cell.Y - (Maze.Height - 1) * 0.5) * 100.0,
+        Z);
+}
+
 void ASignalMazeMode::AddTile(
     UInstancedStaticMeshComponent* Mesh,
     MazeCell Cell,
     float Z,
     FVector Scale)
 {
-    const FVector Offset(
-        (Cell.X - (Maze.Width - 1) * 0.5) * 100.0,
-        (Cell.Y - (Maze.Height - 1) * 0.5) * 100.0,
-        Z);
-
     Mesh->AddInstance(
-        FTransform(FQuat::Identity, Offset, Scale));
+        FTransform(FQuat::Identity, CellCenter(Cell, Z), Scale));
 }
 
 void ASignalMazeMode::SetSector(int32 NewSector)
@@ -309,6 +312,37 @@ void ASignalMazeHUD::DrawHUD()
 
     const float TextScale =
         FMath::Clamp(Width / 1150.0f, 0.65f, 1.25f);
+
+    // Метки различаются и формой. Размер в пикселях зависит от масштаба камеры.
+    const FVector Start = Project(Mode->CellCenter({0, 0}));
+    const float Tile = FVector::Dist2D(Start, Project(Mode->CellCenter({1, 0})));
+    if (Tile > 1.f)
+    {
+        const auto Square = [this, Tile](FVector Center, float Size, FLinearColor Color)
+        {
+            const float Side = Tile * Size;
+            DrawRect(Color, Center.X - Side / 2, Center.Y - Side / 2, Side, Side);
+        };
+        const FVector Gate = Project(Mode->CellCenter(Mode->Maze.Exit));
+        const FLinearColor GateColor = Mode->Maze.Beacons.empty()
+            ? FLinearColor(0.10f, 0.95f, 0.38f) : FLinearColor(1.f, 0.09f, 0.06f);
+        Square(Gate, 0.92f, Panel);
+        Square(Gate, 0.82f, GateColor);
+        Square(Gate, 0.64f, Panel);
+        const FLinearColor Amber(1.f, 0.62f, 0.06f);
+        for (const MazeCell Beacon : Mode->Maze.Beacons)
+        {
+            const FVector P = Project(Mode->CellCenter(Beacon));
+            const float Radius = Tile * 0.23f;
+            DrawLine(P.X, P.Y - Radius, P.X + Radius, P.Y, Amber, Tile * 0.13f);
+            DrawLine(P.X + Radius, P.Y, P.X, P.Y + Radius, Amber, Tile * 0.13f);
+            DrawLine(P.X, P.Y + Radius, P.X - Radius, P.Y, Amber, Tile * 0.13f);
+            DrawLine(P.X - Radius, P.Y, P.X, P.Y - Radius, Amber, Tile * 0.13f);
+        }
+        const FVector Player = Project(Mode->CellCenter(Mode->Maze.Player));
+        Square(Player, 0.61f, Panel);
+        Square(Player, 0.49f, FLinearColor(0.05f, 0.78f, 1.f));
+    }
 
     // Верхняя информационная панель
     DrawRect(

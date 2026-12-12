@@ -23,6 +23,7 @@ public:
     ERun State = ERun::Ready;
     int32 Sector = 0;
     float Seconds = 180.0f;
+    FVector CellCenter(MazeCell Cell, float Z = 0.f) const;
 
 private:
     void SetSector(int32 NewSector);

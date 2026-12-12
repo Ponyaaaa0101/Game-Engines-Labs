@@ -1,10 +1,46 @@
 import * as THREE from './vendor/three.module.min.js';
 
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+
+const loader = new GLTFLoader();
+
+async function loadPlant(file, color, height) {
+  const { scene } = await loader.loadAsync(new URL('./models/' + file, import.meta.url).href);
+  const bounds = new THREE.Box3().setFromObject(scene);
+  const center = bounds.getCenter(new THREE.Vector3());
+  const scale = height / (bounds.max.y - bounds.min.y);
+  // The models grow along Y. The tray lies in XY, with Z pointing out of the soil.
+  scene.position.set(-center.x, -bounds.min.y, -center.z);
+  // Use the game palette instead of multiplying the original green by orange.
+  const material = new THREE.MeshStandardMaterial({
+    color, roughness: 0.8, emissive: color, emissiveIntensity: 0.22
+  });
+  scene.traverse(node => {
+    if (node.isMesh) node.material = material;
+  });
+  const upright = new THREE.Group();
+  upright.add(scene);
+  upright.rotation.x = Math.PI / 2;
+  upright.scale.setScalar(scale);
+  const target = new THREE.Group();
+  target.add(upright);
+  target.visible = false;
+  return target;
+}
+
 const mat = color => new THREE.MeshStandardMaterial({ color, roughness: 0.78 });
 const box = (w,h,d,m) => new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
 
 export class GreenhouseView {
-  constructor(arena) {
+  static async create(arena) {
+    const [sprout, decoy] = await Promise.all([
+      loadPlant('crops_leafsStageA.glb', 0x78ed50, 0.67),
+      loadPlant('cactus_short.glb', 0xff841b, 0.76)
+    ]);
+    return new GreenhouseView(arena, sprout, decoy);
+  }
+
+  constructor(arena, sprout, decoy) {
     this.renderer = new THREE.WebGLRenderer({alpha:true, antialias:true});
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,2));
     arena.querySelector('video').after(this.renderer.domElement);
@@ -38,26 +74,8 @@ export class GreenhouseView {
       this.rig.add(holder);
     }
 
-    this.sprout = new THREE.Group();
-    const stem = box(0.09,0.09,0.39,mat(0x70c770));
-    stem.position.z = 0.22;
-    const leafGeometry = new THREE.SphereGeometry(0.20,20,12);
-    for (const side of [-1,1]) {
-      const leaf = new THREE.Mesh(leafGeometry, mat(side === -1 ? 0x55be68 : 0xabe86c));
-      leaf.position.set(side*0.14,0,0.42);
-      leaf.scale.set(1,0.49,0.27);
-      leaf.rotation.y = -side*0.36;
-      this.sprout.add(leaf);
-    }
-    const bud = new THREE.Mesh(new THREE.SphereGeometry(0.105,16,10),mat(0xc8fa78));
-    bud.position.z = 0.56;
-    this.sprout.add(stem,bud);
-
-    this.decoy = new THREE.Group();
-    const thorn = new THREE.Mesh(new THREE.OctahedronGeometry(0.27),mat(0xffa43f));
-    thorn.scale.set(1,1,1.32);
-    thorn.position.z = 0.34;
-    this.decoy.add(thorn);
+    this.sprout = sprout;
+    this.decoy = decoy;
     this.rig.add(this.sprout,this.decoy);
 
     this.ray = new THREE.Raycaster();

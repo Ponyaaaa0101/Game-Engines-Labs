@@ -4,8 +4,18 @@ const Rules = preload("res://rules.gd")
 const DUEL := false
 const LIMIT := 180
 const TITLE := "Архив символов"
-const SYMBOLS := ["☀", "☾", "✦", "◈", "▲", "●", "✚", "■", "⬡", "◆"]
-const COLORS := [Color("#ffce78"), Color("#b2ccff"), Color("#7beed1"), Color("#edafff"), Color("#8ee18f"), Color("#f9a2a3"), Color("#ffd199"), Color("#abd8f8"), Color("#b2ecbd"), Color("#efbdd7")]
+const FACES: Array[Texture2D] = [
+	preload("res://cards/panda.png"),
+	preload("res://cards/parrot.png"),
+	preload("res://cards/elephant.png"),
+	preload("res://cards/giraffe.png"),
+	preload("res://cards/rabbit.png"),
+	preload("res://cards/pig.png"),
+	preload("res://cards/snake.png"),
+	preload("res://cards/penguin.png"),
+	preload("res://cards/hippo.png"),
+	preload("res://cards/monkey.png"),
+]
 const INK := Color("#ebf5f2")
 const MUTED := Color("#9fb8bb")
 const TEAM := [Color("#40d8a4"), Color("#ffa965")]
@@ -43,7 +53,7 @@ func _ready() -> void:
 	top.add_child(action)
 	stats = make_label("", 19, Color("#87e6cc"))
 	stack.add_child(stats)
-	banner = make_label("Откройте весь архив парных символов", 22, INK)
+	banner = make_label("Найдите все пары животных", 22, INK)
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stack.add_child(banner)
 	var center := CenterContainer.new()
@@ -105,7 +115,10 @@ func load_board() -> void:
 	for index in range(size.x * size.y):
 		var card := Button.new()
 		card.custom_minimum_size = Vector2(126, 91)
-		card.add_theme_font_size_override("font_size", 37)
+		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card.expand_icon = true
+		card.add_theme_constant_override("icon_max_width", 62)
+		card.add_theme_color_override("icon_disabled_color", Color.WHITE)
 		card.pressed.connect(pick.bind(index))
 		grid.add_child(card)
 		cards.append(card)
@@ -114,18 +127,13 @@ func load_board() -> void:
 func refresh_cards() -> void:
 	for index in cards.size():
 		var card := cards[index]
-		var color := MUTED
 		var fill := Color("#133444")
 		var matched := game != null and game.solved.has(index)
-		card.text = "◇"
+		card.icon = null
 		if game and (matched or index in game.opened):
-			var symbol := game.deck[index]
-			color = COLORS[symbol]
-			card.text = SYMBOLS[symbol]
+			card.icon = FACES[game.deck[index]]
 			fill = TEAM[game.solved[index]].darkened(0.65) if matched else Color("#38526c")
 		style_button(card, fill)
-		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
-			card.add_theme_color_override(state, color)
 		card.disabled = matched or not playing
 
 func pick(index: int) -> void:
@@ -137,7 +145,7 @@ func pick(index: int) -> void:
 		Rules.Result.FIRST:
 			banner.text = "Найдите такую же карту"
 		Rules.Result.MISS:
-			banner.text = "Разные символы"
+			banner.text = "Картинки разные"
 			waiting = 0.85
 		Rules.Result.MATCH:
 			banner.text = "Пара найдена"
@@ -176,23 +184,13 @@ func update_stats() -> void:
 	var seconds := ceili(remaining)
 	var clock := "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]
 	var side := "Пары %d / 24" % game.score[0]
-	if DUEL:
-		side = "И1  %d    И2  %d    Ход И%d" % [game.score[0], game.score[1], game.active + 1]
-		stats.add_theme_color_override("font_color", TEAM[game.active])
 	stats.text = "Поле %d / 3    %s    %s    Попытки %d" % [game.stage + 1, clock, side, game.moves]
 
 func finish(won: bool) -> void:
 	playing = false
 	action.text = "Ещё раз"
 	var reason := "Архив открыт" if won else "Время вышло"
-	if DUEL:
-		if game.score[0] == game.score[1]:
-			banner.text = reason + " — ничья"
-		else:
-			var winner := 1 if game.score[0] > game.score[1] else 2
-			banner.text = reason + " — победил игрок %d" % winner
-	else:
-		banner.text = "%s — найдено %d из 24 пар" % [reason, game.score[0]]
+	banner.text = "%s — найдено %d из 24 пар" % [reason, game.score[0]]
 	refresh_cards()
 	action.grab_focus()
 

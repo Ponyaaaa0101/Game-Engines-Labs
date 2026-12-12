@@ -20,11 +20,14 @@ let feedbackUntil = 0;
 let last = performance.now();
 
 try {
-  view = new GreenhouseView(arena);
+  view = await GreenhouseView.create(arena);
+  start.disabled = false;
+  status.textContent = initial;
+  camera.disabled = false;
 } catch (error) {
-  status.textContent = 'Для игры нужен WebGL 2. Проверьте аппаратное ускорение в браузере или откройте страницу в Edge.';
+  status.textContent = 'Не удалось открыть сцену. Запустите Start.bat, проверьте папку models и поддержку WebGL 2.';
   start.disabled = true;
-  if (camera) camera.disabled = true;
+  camera.disabled = true;
   throw error;
 }
 
