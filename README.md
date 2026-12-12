@@ -4,11 +4,11 @@
 
 | ЛР | Проект и код | Среда | Материалы |
 |---|---|---|---|
-| 1 | [Архив символов](01_ArchiveMemo/) | Godot 4.5.1 | [Кадр](Documentation/screens/01.png) · [Дизайн](Design/LR_01_Design.docx) · [Архитектура](Documentation/LR_01_Code.docx) |
-| 2 | [Сигнальный лабиринт](02_SignalMaze/) | Unreal Engine 5.8 | [Кадр](Documentation/screens/02.png) · [Дизайн](Design/LR_02_Design.docx) · [Архитектура](Documentation/LR_02_Code.docx) |
-| 3 | [Сигналы теплицы](03_Greenhouse/) | Three.js | [Кадр](Documentation/screens/03.png) · [Дизайн](Design/LR_03_Design.docx) · [Архитектура](Documentation/LR_03_Code.docx) |
-| 4 | [Архив символов: дуэль](04_ArchiveMemoDuel/) | Godot 4.5.1 | [Кадр](Documentation/screens/04.png) · [Дизайн](Design/LR_04_Design.docx) · [Архитектура](Documentation/LR_04_Code.docx) |
-| 5 | [Сигналы теплицы AR](05_GreenhouseAR/) | Three.js и ArUco | [Кадр](Documentation/screens/05.png) · [Дизайн](Design/LR_05_Design.docx) · [Архитектура](Documentation/LR_05_Code.docx) |
+| 1 | [Архив символов](01_ArchiveMemo/) | Godot 4.5.1 | [Видео · 0:39](https://github.com/Ponyaaaa0101/Game-Engines-Labs/raw/refs/heads/main/Videos/01_ArchiveMemo.mp4) · [Кадр](Documentation/screens/01.png) · [Дизайн](Design/LR_01_Design.docx) · [Архитектура](Documentation/LR_01_Code.docx) |
+| 2 | [Сигнальный лабиринт](02_SignalMaze/) | Unreal Engine 5.8 | [Видео · 0:48](https://github.com/Ponyaaaa0101/Game-Engines-Labs/raw/refs/heads/main/Videos/02_SignalMaze.mp4) · [Кадр](Documentation/screens/02.png) · [Дизайн](Design/LR_02_Design.docx) · [Архитектура](Documentation/LR_02_Code.docx) |
+| 3 | [Сигналы теплицы](03_Greenhouse/) | Three.js | [Видео · 0:49](https://github.com/Ponyaaaa0101/Game-Engines-Labs/raw/refs/heads/main/Videos/03_Greenhouse.mp4) · [Кадр](Documentation/screens/03.png) · [Дизайн](Design/LR_03_Design.docx) · [Архитектура](Documentation/LR_03_Code.docx) |
+| 4 | [Архив символов: дуэль](04_ArchiveMemoDuel/) | Godot 4.5.1 | [Видео · 1:03](https://github.com/Ponyaaaa0101/Game-Engines-Labs/raw/refs/heads/main/Videos/04_ArchiveMemoDuel.mp4) · [Кадр](Documentation/screens/04.png) · [Дизайн](Design/LR_04_Design.docx) · [Архитектура](Documentation/LR_04_Code.docx) |
+| 5 | [Сигналы теплицы AR](05_GreenhouseAR/) | Three.js и ArUco | [Видео · 0:28](https://github.com/Ponyaaaa0101/Game-Engines-Labs/raw/refs/heads/main/Videos/05_GreenhouseAR.mp4) · [Кадр](Documentation/screens/05.png) · [Дизайн](Design/LR_05_Design.docx) · [Архитектура](Documentation/LR_05_Code.docx) |
 
 ## Запуск
 
@@ -30,7 +30,7 @@
 | **Росток** | **Колючка** |
 | ![Модель ростка](Documentation/screens/03.png) | ![Модель кактуса](Documentation/screens/cactus.png) |
 
-[Кадр с тестовым видеопотоком AR](Documentation/screens/05.png) · [Архив видео первой версии](Videos/)
+[Кадр с тестовым видеопотоком AR](Documentation/screens/05.png) · [Видеодемонстрации пяти игр](Videos/)
 
 ## Графика и библиотеки
 
